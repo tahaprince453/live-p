@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio structure
+
+Keep the imported portfolio as one scrolling page at `/`, with section anchors and reusable `src/components/site` modules, because its navigation and content are organized as sections.

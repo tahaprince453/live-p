@@ -6,8 +6,8 @@
       "capability": "application code and routes",
       "source": "TanStack Start portfolio at / with one-page sections and case-study interactions",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Port the portfolio into the current TanStack Start app and verify its main interactions."
+      "status": "verified",
+      "next_action": "None."
     },
     {
       "capability": "database schema",
@@ -20,8 +20,8 @@
       "capability": "application records",
       "source": "Static profile and project content is bundled in source; no database record export exists",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Keep the bundled portfolio content and verify it renders."
+      "status": "verified",
+      "next_action": "None."
     },
     {
       "capability": "user authentication and identities",
@@ -41,22 +41,22 @@
       "capability": "uploaded file bytes",
       "source": "21 images and 3 MP4 demo videos in public/media; profile photos are referenced by source-project asset pointers",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Move the media into project assets and resolve the profile photo from the source pointers."
+      "status": "verified",
+      "next_action": "None; the project and demo images/videos load through managed asset pointers."
     },
     {
       "capability": "external providers",
       "source": "n8n hosted chat workflow and Vapi voice assistant, both configured in the browser source",
       "outcome": "preserve",
       "status": "pending",
-      "next_action": "Keep the existing endpoints and public Vapi configuration; verify the widgets render without initiating a real conversation or call."
+      "next_action": "The chat and voice panels open locally; live n8n messages and Vapi calls were not initiated."
     },
     {
       "capability": "public endpoints",
       "source": "n8n public Chat Trigger URL called by the chat widget",
       "outcome": "preserve",
       "status": "pending",
-      "next_action": "Keep the endpoint unchanged and verify the chat launcher without sending a message."
+      "next_action": "Keep the endpoint unchanged; no message was sent to it."
     },
     {
       "capability": "callbacks",
@@ -70,7 +70,7 @@
       "source": "The portfolio consumes an n8n Chat Trigger endpoint; no incoming callback implementation is in the archive",
       "outcome": "preserve",
       "status": "pending",
-      "next_action": "Retain the public n8n chat URL; avoid exercising its workflow with real messages during preview verification."
+      "next_action": "Retain the public n8n chat URL; no real message was sent during preview verification."
     },
     {
       "capability": "schedules",
@@ -98,7 +98,7 @@
       "source": "Current project preview",
       "outcome": "pending",
       "status": "pending",
-      "next_action": "Verify the homepage, responsive layout, project carousel/case-study modal, and local media; record external chat/voice as uncalled."
+      "next_action": "Finish the mobile viewport check; external chat messages and voice calls remain intentionally untested."
     }
   ]
 }

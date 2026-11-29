@@ -1,0 +1,469 @@
+/* Taha AI Assistant — premium dark theme for the official @n8n/chat widget.
+   Scoped to the widget's own classes + the .taha-agent launcher; the rest of the site is untouched. */
+
+:root {
+  --tc-bg: #05050a;
+  --tc-surface: #0b0b14;
+  --tc-surface-2: #11111e;
+  --tc-line: rgba(255, 255, 255, 0.08);
+  --tc-line-strong: rgba(255, 255, 255, 0.14);
+  --tc-text: #f1f3f9;
+  --tc-muted: #9aa0b4;
+  --tc-cyan: #22d3ee;
+  --tc-violet: #8b5cf6;
+  --tc-grad: linear-gradient(135deg, #22d3ee 0%, #8b5cf6 100%);
+
+  /* Launcher position: stacked above the existing back-to-top + WhatsApp buttons. */
+  --tc-launcher-bottom: 9.75rem;
+  --tc-launcher-size: 64px;
+
+  --chat--font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --chat--color-primary: var(--tc-cyan);
+  --chat--color-primary-shade-50: #1bb8d1;
+  --chat--color-primary-shade-100: #19a7be;
+  --chat--color-secondary: var(--tc-violet);
+  --chat--color-white: var(--tc-surface);
+  --chat--color-light: var(--tc-bg);
+  --chat--color-light-shade-50: var(--tc-surface-2);
+  --chat--color-light-shade-100: var(--tc-line-strong);
+  --chat--color-medium: var(--tc-line-strong);
+  --chat--color-dark: var(--tc-text);
+  --chat--color-disabled: var(--tc-muted);
+  --chat--color-typing: var(--tc-muted);
+
+  --chat--spacing: 1rem;
+  --chat--border-radius: 0.75rem;
+  --chat--transition-duration: 0.2s;
+  --chat--window--z-index: 60;
+  --chat--window--width: 400px;
+  --chat--window--height: min(640px, calc(100dvh - 16.5rem));
+  --chat--window--border: 1px solid var(--tc-line-strong);
+  --chat--window--border-radius: 1.25rem;
+  --chat--window--margin-bottom: 0;
+
+  --chat--header--padding: 1.1rem 1.25rem;
+  --chat--header--background: var(--tc-surface);
+  --chat--header--color: var(--tc-text);
+  --chat--header--border-bottom: 1px solid var(--tc-line);
+  --chat--heading--font-size: 1.05rem;
+  --chat--subtitle--font-size: 0.78rem;
+  --chat--subtitle--line-height: 1.4;
+
+  --chat--message--font-size: 0.9rem;
+  --chat--message--padding: 0.7rem 0.95rem;
+  --chat--message--border-radius: 1rem;
+  --chat--message-line-height: 1.6;
+  --chat--message--bot--background: var(--tc-surface-2);
+  --chat--message--bot--color: var(--tc-text);
+  --chat--message--bot--border: 1px solid var(--tc-line);
+  --chat--message--user--background: #22d3ee;
+  --chat--message--user--color: #05050a;
+  --chat--message--user--border: none;
+
+  --chat--body--background: var(--tc-bg);
+  --chat--footer--background: var(--tc-surface);
+  --chat--footer--color: var(--tc-text);
+  --chat--textarea--height: 48px;
+  --chat--input--font-size: 0.9rem;
+  --chat--input--border: 1px solid var(--tc-line-strong);
+  --chat--input--border-radius: 0.85rem;
+  --chat--input--border-active: 1px solid var(--tc-cyan);
+  --chat--input--background: var(--tc-bg);
+  --chat--input--text-color: var(--tc-text);
+  --chat--input--send--button--color: var(--tc-cyan);
+  --chat--input--send--button--background: transparent;
+  --chat--input--send--button--color-hover: #05050a;
+  --chat--input--send--button--background-hover: var(--tc-cyan);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --tc-launcher-bottom: 10.5rem;
+  }
+}
+
+/* ---------- Chat window ---------- */
+/* Built-in round toggle is replaced by our AI-agent launcher (it still drives it). */
+#taha-ai-chat .chat-window-toggle {
+  display: none !important;
+}
+
+#taha-ai-chat .chat-window-wrapper {
+  position: fixed !important;
+  right: 1.25rem !important;
+  bottom: calc(var(--tc-launcher-bottom) + var(--tc-launcher-size) + 0.9rem) !important;
+  z-index: 60 !important;
+}
+
+#taha-ai-chat .chat-window {
+  background: var(--tc-bg) !important;
+  border: 1px solid var(--tc-line-strong) !important;
+  border-radius: 1.25rem !important;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.06),
+    0 40px 90px -20px rgba(0, 0, 0, 0.85),
+    0 0 80px -30px rgba(139, 92, 246, 0.55);
+  position: relative;
+}
+
+/* gradient hairline across the top */
+#taha-ai-chat .chat-window::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--tc-grad);
+  z-index: 3;
+}
+
+#taha-ai-chat .chat-layout,
+#taha-ai-chat .chat-body {
+  background: var(--tc-bg) !important;
+  color: var(--tc-text);
+}
+
+/* Header with agent avatar */
+#taha-ai-chat .chat-header {
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(34, 211, 238, 0.12), transparent 55%),
+    radial-gradient(120% 140% at 100% 0%, rgba(139, 92, 246, 0.14), transparent 55%),
+    var(--tc-surface) !important;
+  border-bottom: 1px solid var(--tc-line) !important;
+  color: var(--tc-text) !important;
+}
+#taha-ai-chat .chat-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--tc-text) !important;
+}
+#taha-ai-chat .chat-header h1::before {
+  content: "";
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='8' y='10' width='24' height='21' rx='8' fill='%2305050A'/%3E%3Ccircle cx='15.5' cy='20.5' r='2.4' fill='%2322D3EE'/%3E%3Ccircle cx='24.5' cy='20.5' r='2.4' fill='%2322D3EE'/%3E%3Cpath d='M16.5 26q3.5 2.4 7 0' stroke='%2322D3EE' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3Cline x1='20' y1='5' x2='20' y2='10' stroke='%2305050A' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='4.5' r='2' fill='%2305050A'/%3E%3C/svg%3E")
+      center / 100% no-repeat,
+    var(--tc-grad);
+  box-shadow: 0 8px 24px -8px rgba(34, 211, 238, 0.6);
+}
+#taha-ai-chat .chat-header p {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0;
+  color: var(--tc-muted) !important;
+}
+#taha-ai-chat .chat-header p::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+  animation: taha-pulse 2s ease-in-out infinite;
+}
+#taha-ai-chat .chat-close-button {
+  color: var(--tc-muted) !important;
+  border-radius: 0.6rem;
+  transition: background 0.2s, color 0.2s;
+}
+#taha-ai-chat .chat-close-button:hover {
+  background: var(--tc-line);
+  color: var(--tc-text) !important;
+}
+
+/* Messages */
+#taha-ai-chat .chat-messages-list {
+  padding: 1.1rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tc-line-strong) transparent;
+}
+#taha-ai-chat .chat-message {
+  box-shadow: none;
+  animation: taha-in 0.28s ease-out both;
+}
+#taha-ai-chat .chat-message-from-bot {
+  background: var(--tc-surface-2) !important;
+  color: var(--tc-text) !important;
+  border: 1px solid var(--tc-line) !important;
+  border-bottom-left-radius: 0.3rem !important;
+}
+#taha-ai-chat .chat-message-from-user {
+  background: var(--tc-grad) !important;
+  color: #05050a !important;
+  font-weight: 500;
+  border: none !important;
+  border-bottom-right-radius: 0.3rem !important;
+  box-shadow: 0 10px 28px -14px rgba(34, 211, 238, 0.7);
+}
+#taha-ai-chat .chat-message a {
+  color: var(--tc-cyan);
+}
+#taha-ai-chat .chat-message-from-user a {
+  color: #05050a;
+  text-decoration: underline;
+}
+#taha-ai-chat .chat-message code {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0.35rem;
+  padding: 0.1rem 0.35rem;
+}
+#taha-ai-chat .chat-message-typing-body span,
+#taha-ai-chat .chat-message-typing-circle {
+  background: var(--tc-cyan) !important;
+}
+
+/* Input area */
+#taha-ai-chat .chat-footer {
+  background: var(--tc-surface) !important;
+  border-top: 1px solid var(--tc-line) !important;
+  padding: 0.75rem;
+}
+#taha-ai-chat .chat-footer:empty {
+  display: none;
+}
+#taha-ai-chat .chat-inputs {
+  background: var(--tc-surface) !important;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+#taha-ai-chat .chat-inputs textarea {
+  background: var(--tc-bg) !important;
+  color: var(--tc-text) !important;
+  border: 1px solid var(--tc-line-strong) !important;
+  border-radius: 0.85rem !important;
+  padding: 0.8rem 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#taha-ai-chat .chat-inputs textarea::placeholder {
+  color: var(--tc-muted);
+}
+#taha-ai-chat .chat-inputs textarea:focus {
+  outline: none;
+  border-color: var(--tc-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+}
+#taha-ai-chat .chat-input-send-button {
+  background: var(--tc-grad) !important;
+  color: #05050a !important;
+  border-radius: 0.8rem !important;
+  min-width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  box-shadow: 0 10px 26px -10px rgba(34, 211, 238, 0.7);
+}
+#taha-ai-chat .chat-input-send-button:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.04);
+}
+#taha-ai-chat .chat-input-send-button:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+}
+
+/* ---------- AI-agent launcher ---------- */
+.taha-agent {
+  position: fixed;
+  right: 1.25rem;
+  bottom: var(--tc-launcher-bottom);
+  z-index: 59;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.taha-agent-btn {
+  position: relative;
+  width: var(--tc-launcher-size);
+  height: var(--tc-launcher-size);
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 25%, #1a1a30, var(--tc-bg) 70%);
+  box-shadow:
+    0 0 0 1.5px rgba(34, 211, 238, 0.55),
+    0 18px 44px -12px rgba(34, 211, 238, 0.55),
+    0 10px 30px -10px rgba(139, 92, 246, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: taha-float 4.5s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+.taha-agent-btn:hover {
+  transform: scale(1.08) rotate(-3deg);
+}
+.taha-agent-btn:active {
+  transform: scale(0.96);
+}
+.taha-agent-btn:focus-visible {
+  outline: 2px solid var(--tc-cyan);
+  outline-offset: 4px;
+}
+
+.taha-agent-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1.5px solid rgba(34, 211, 238, 0.6);
+  animation: taha-ring 2.8s ease-out infinite;
+  pointer-events: none;
+}
+.taha-agent-ring-2 {
+  border-color: rgba(139, 92, 246, 0.55);
+  animation-delay: 1.4s;
+}
+
+.taha-agent-face {
+  width: 46px;
+  height: 46px;
+  overflow: visible;
+  transition: opacity 0.2s, transform 0.3s;
+}
+.taha-agent-eyes {
+  transform-origin: 32px 33px;
+  animation: taha-blink 5s infinite;
+}
+.taha-agent-antenna {
+  animation: taha-pulse 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px #22d3ee);
+}
+
+.taha-agent-x {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+  transition: opacity 0.2s, transform 0.3s;
+}
+.taha-agent[data-open="true"] .taha-agent-btn {
+  background: var(--tc-grad);
+  animation: none;
+}
+.taha-agent[data-open="true"] .taha-agent-face {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.taha-agent[data-open="true"] .taha-agent-x {
+  opacity: 1;
+  transform: none;
+}
+.taha-agent[data-open="true"] .taha-agent-ring {
+  display: none;
+}
+
+.taha-agent-online {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #34d399;
+  border: 2.5px solid var(--tc-bg);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+}
+.taha-agent[data-open="true"] .taha-agent-online {
+  display: none;
+}
+
+/* "Ask my AI assistant" nudge */
+.taha-agent-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: calc(100vw - 7rem);
+  padding: 0.6rem 0.95rem;
+  font: 600 0.82rem/1.2 var(--font-sans), sans-serif;
+  color: var(--tc-text);
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1px solid var(--tc-line-strong);
+  background: rgba(5, 5, 10, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.8);
+  animation: taha-in 0.4s ease-out both;
+}
+.taha-agent-hint-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+}
+/* The launcher is `flex` row; keep the hint to the left of the button */
+.taha-agent > .taha-agent-hint {
+  order: -1;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes taha-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes taha-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes taha-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes taha-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@keyframes taha-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taha-agent-btn,
+  .taha-agent-ring,
+  .taha-agent-eyes,
+  .taha-agent-antenna,
+  #taha-ai-chat .chat-message,
+  #taha-ai-chat .chat-header p::before {
+    animation: none !important;
+  }
+}
+
+/* ---------- Mobile: full-screen sheet ---------- */
+@media (max-width: 640px) {
+  #taha-ai-chat .chat-window-wrapper:has(.chat-window) {
+    inset: 0 !important;
+  }
+  #taha-ai-chat .chat-window {
+    position: fixed !important;
+    inset: 0;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  /* 16px stops iOS Safari from zooming on focus */
+  #taha-ai-chat .chat-inputs textarea {
+    font-size: 16px !important;
+  }
+  /* The window is full-screen on phones, so hide the launcher underneath it */
+  .taha-agent[data-open="true"] {
+    display: none;
+  }
+}
