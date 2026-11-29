@@ -1,0 +1,104 @@
+{
+  "source": "code-archive",
+  "archive": "see-it-now-updated_7.zip",
+  "capabilities": [
+    {
+      "capability": "application code and routes",
+      "source": "TanStack Start portfolio at / with one-page sections and case-study interactions",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Port the portfolio into the current TanStack Start app and verify its main interactions."
+    },
+    {
+      "capability": "database schema",
+      "source": "No schema or database provider detected",
+      "outcome": "not_present",
+      "status": "not_needed",
+      "next_action": "None."
+    },
+    {
+      "capability": "application records",
+      "source": "Static profile and project content is bundled in source; no database record export exists",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Keep the bundled portfolio content and verify it renders."
+    },
+    {
+      "capability": "user authentication and identities",
+      "source": "No authentication flow or user export detected",
+      "outcome": "not_present",
+      "status": "not_needed",
+      "next_action": "None."
+    },
+    {
+      "capability": "authorization",
+      "source": "No role or access-control logic detected",
+      "outcome": "not_present",
+      "status": "not_needed",
+      "next_action": "None."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "21 images and 3 MP4 demo videos in public/media; profile photos are referenced by source-project asset pointers",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Move the media into project assets and resolve the profile photo from the source pointers."
+    },
+    {
+      "capability": "external providers",
+      "source": "n8n hosted chat workflow and Vapi voice assistant, both configured in the browser source",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Keep the existing endpoints and public Vapi configuration; verify the widgets render without initiating a real conversation or call."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "n8n public Chat Trigger URL called by the chat widget",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Keep the endpoint unchanged and verify the chat launcher without sending a message."
+    },
+    {
+      "capability": "callbacks",
+      "source": "No OAuth or provider callback routes detected",
+      "outcome": "not_present",
+      "status": "not_needed",
+      "next_action": "None."
+    },
+    {
+      "capability": "webhooks",
+      "source": "The portfolio consumes an n8n Chat Trigger endpoint; no incoming callback implementation is in the archive",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Retain the public n8n chat URL; avoid exercising its workflow with real messages during preview verification."
+    },
+    {
+      "capability": "schedules",
+      "source": "No cron jobs or scheduled tasks detected",
+      "outcome": "not_present",
+      "status": "not_needed",
+      "next_action": "None."
+    },
+    {
+      "capability": "secrets",
+      "source": "No environment-variable requirements or private keys detected; Vapi browser key is explicitly public in source",
+      "outcome": "preserve_public_configuration",
+      "status": "not_needed",
+      "next_action": "Do not request private credentials; retain only the source's intended public browser configuration."
+    },
+    {
+      "capability": "cutover and publishing",
+      "source": "User requested preview only",
+      "outcome": "preview_only",
+      "status": "not_applicable",
+      "next_action": "Do not publish publicly."
+    },
+    {
+      "capability": "verification",
+      "source": "Current project preview",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "Verify the homepage, responsive layout, project carousel/case-study modal, and local media; record external chat/voice as uncalled."
+    }
+  ]
+}
